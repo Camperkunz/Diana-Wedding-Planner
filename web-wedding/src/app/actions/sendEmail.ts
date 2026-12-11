@@ -42,7 +42,7 @@ const MAX_VALUE_LENGTH = 2000;
 const MAX_TOTAL_LENGTH = 10000;
 /** A human needs longer than this to fill the form; faster submissions are bots. */
 const MIN_FILL_TIME_MS = 3000;
-/** Label of the render-time stamp the form sends; never emailed. */
+/** Label of the fill time (ms) the form sends; never emailed. */
 const TIMESTAMP_FIELD = '_hp_ts';
 /** Label of the Cloudflare Turnstile token. Must match the widget field name. */
 const TURNSTILE_FIELD = 'cf-turnstile-response';
@@ -262,14 +262,19 @@ export async function sendEmailAction({ formData }: SendEmailParams) {
         const honeypot =
             typeof formData?.['_hp_website'] === 'string' ? formData['_hp_website'].trim() : '';
         if (honeypot) {
+            console.warn('Contact form: dropped a submission with the honeypot filled.');
             return { success: true }; // silently drop bots
         }
 
         // ── 2. Time trap ────────────────────────────────────────────────────
-        const renderedAt = Number(formData?.[TIMESTAMP_FIELD]);
-        const elapsed = Date.now() - renderedAt;
-        if (!Number.isFinite(renderedAt) || elapsed < MIN_FILL_TIME_MS) {
-            return { success: true }; // silently drop
+        // Milliseconds spent on the form, measured by the browser itself. Never
+        // compare a visitor's clock with ours, and never fake a success here: a
+        // real enquiry would vanish without anybody noticing. (Tabs opened before
+        // this change still send a timestamp, which simply passes.)
+        const elapsed = Number(formData?.[TIMESTAMP_FIELD]);
+        if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_TIME_MS) {
+            console.warn('Contact form: submission rejected by the fill-time check.');
+            return { success: false, error: 'Please wait a few seconds and try again.' };
         }
 
         // ── 3. Cloudflare Turnstile (server-side siteverify, fail-closed) ───
@@ -343,15 +348,15 @@ export async function sendEmailAction({ formData }: SendEmailParams) {
             entries.find(holdsEmailAddress)
         )?.[1];
 
-        const nameEntry = entries.find(
-            ([label]) => label.toLowerCase() === 'name' || label.toLowerCase() === 'your name'
-        );
+        // Labels are edited in the Studio: "Name", "Your name", "First name"… but not
+        // "Venue name".
+        const nameEntry = entries.find(([label]) => /^(your |first |full )*names?\b/i.test(label));
         const subjectName = (nameEntry?.[1] || 'Website').replace(/[\r\n]+/g, ' ').slice(0, 200);
 
         const formattedFields = entries
             .map(
                 ([label, value]) =>
-                    `<p style="margin: 6px 0;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value) || 'N/A'
+                    `<p style="margin: 6px 0; white-space: pre-line;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value) || 'N/A'
                     }</p>`
             )
             .join('');

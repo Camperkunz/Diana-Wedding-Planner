@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import Link from 'next/link';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
@@ -85,8 +85,13 @@ export default function ContactClient({ services, settings, policyLastUpdated, c
   // browser from submitting without it; this state exists so the consent can be
   // recorded with the message (proof of consent) and reset afterwards.
   const [consent, setConsent] = useState(false);
-  // Render time, sent as a bot-detection stamp (checked in actions/sendEmail.ts).
-  const renderedAt = useRef(Date.now());
+  // When the form appeared, on the page's own monotonic clock. Only the elapsed
+  // time is sent (bot check in actions/sendEmail.ts): comparing the visitor's wall
+  // clock with the server's silently dropped enquiries from devices running fast.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
 
   // Cloudflare Turnstile. The token is single-use and expires after a few
   // minutes, so it is cleared after every submit attempt and the widget reset.
@@ -151,7 +156,7 @@ export default function ContactClient({ services, settings, policyLastUpdated, c
       const result = await sendEmailAction({
         formData: {
           ...formData,
-          _hp_ts: String(renderedAt.current),
+          _hp_ts: String(Math.round(performance.now() - shownAt.current)),
           'Privacy Policy Consent': `Accepted — policy version ${policyLastUpdated || PRIVACY_POLICY_LAST_UPDATED}`,
           [TURNSTILE_FIELD]: turnstileToken,
         },
@@ -364,7 +369,7 @@ export default function ContactClient({ services, settings, policyLastUpdated, c
                         Privacy Policy
                       </Link>{' '}
                       and consent to the processing of my personal data for the purpose of answering my
-                      enquiry, including the use of cookies and analytics as described there.{' '}
+                      enquiry.{' '}
                       <span className="text-accent">*</span>
                     </label>
                   </div>
