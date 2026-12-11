@@ -7,7 +7,7 @@ import { FloatingContact } from '../components/floating-contact';
 import { getSiteDesign, getSiteLayout, getSiteSettings, hexToHsl } from '../lib/sanity-data';
 import { SITE_URL } from '../lib/site';
 import { JsonLd } from '../components/json-ld';
-import { GoogleAnalytics } from '../components/google-analytics';
+import { CookieConsent } from '../components/cookie-consent';
 import { BUSINESS_ID, PERSON_ID, WEBSITE_ID, areaServed } from '../lib/structured-data';
 
 // Revalidation is configured per route (`export const revalidate` in each
@@ -181,8 +181,9 @@ export default async function RootLayout({
         <SiteFooter settings={settings} layout={siteLayout} />
         <FloatingContact />
         {/* Renders nothing unless a valid GA4 Measurement ID (G-*) is set in
-            Business & Contact Info. Scripts load once the page has finished loading. */}
-        <GoogleAnalytics id={settings?.googleAnalyticsId} />
+            Business & Contact Info. Quebec and visitors outside Canada are asked
+            first (see lib/consent.ts); scripts load once the page has finished loading. */}
+        <CookieConsent gaId={settings?.googleAnalyticsId} />
       </body>
     </html>
   );

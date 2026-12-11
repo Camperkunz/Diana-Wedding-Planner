@@ -8,4 +8,4 @@
  * document has not been published yet; when the policy changes in the Studio,
  * update the `Last Updated` field there (not this constant).
  */
-export const PRIVACY_POLICY_LAST_UPDATED = 'October 2, 2026';
+export const PRIVACY_POLICY_LAST_UPDATED = 'December 11, 2026';

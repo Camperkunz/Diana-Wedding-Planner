@@ -4,6 +4,7 @@ import type { SiteLayout, SiteSettings } from '../lib/sanity-data';
 import { safeMailtoHref, safeTelHref } from '../lib/safe-url';
 import ResponsiveImage from './ui/ResponsiveImage';
 import { HomeLink } from './home-link';
+import { CookieSettingsLink } from './cookie-consent';
 
 type Props = { settings: SiteSettings | null; layout: SiteLayout | null };
 
@@ -176,6 +177,7 @@ export function SiteFooter({ settings, layout }: Props) {
                   Privacy Policy
                   <span aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-px origin-left scale-x-0 bg-accent-overlay transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
                 </Link>
+                <CookieSettingsLink />
               </nav>
             </div>
           </div>

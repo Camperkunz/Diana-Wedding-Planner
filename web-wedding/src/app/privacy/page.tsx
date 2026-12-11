@@ -36,8 +36,8 @@ export async function generateMetadata() {
 }
 
 /** Clause heading. */
-function H2({ children }: { children: ReactNode }) {
-  return <h2 className="font-serif text-2xl md:text-3xl text-foreground mt-14 mb-4">{children}</h2>;
+function H2({ children, id }: { children: ReactNode; id?: string }) {
+  return <h2 id={id} className="scroll-mt-28 font-serif text-2xl md:text-3xl text-foreground mt-14 mb-4">{children}</h2>;
 }
 
 /** Body paragraph. */
@@ -255,7 +255,7 @@ export default async function PrivacyPage() {
             We do not use Google Analytics to intentionally identify individual visitors or to create advertising profiles.
           </P>
 
-          <H2>3. Cookies and similar technologies</H2>
+          <H2 id="cookies">3. Cookies and similar technologies</H2>
           <P>The Site uses a small number of cookies and similar technical identifiers.</P>
           <div className="mb-6 overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
@@ -303,6 +303,13 @@ export default async function PrivacyPage() {
             statistics. Our hosting, content-management and image-delivery providers may also set the strictly
             necessary cookies or tokens listed above; these are required for the Site to load correctly and
             stay secure.
+          </P>
+          <P>
+            <strong className="font-medium text-foreground">If you visit from Quebec or from outside Canada,</strong>{' '}
+            analytics stay off until you press &ldquo;Accept&rdquo; in the cookie notice; with &ldquo;Decline&rdquo; no
+            analytics cookies are set. The &ldquo;Cookies&rdquo; link at the bottom of every page lets you change your
+            mind at any time. To know whether to show the notice, the Site uses the approximate region that our hosting
+            provider derives from your connection; we do not store it. Your choice is saved only in your own browser.
           </P>
           <P>
             You can also control or delete cookies through your browser settings. Disabling analytics cookies may prevent your visit from being included in our website statistics, but it does not prevent you from viewing or contacting us through the Site.
@@ -400,6 +407,10 @@ export default async function PrivacyPage() {
           <P>You can limit analytics tracking in any of the following ways:</P>
           <Bullets
             items={[
+              <>
+                if you visit from Quebec or from outside Canada, choose &ldquo;Decline&rdquo; in the cookie notice, or
+                reopen it with the &ldquo;Cookies&rdquo; link at the bottom of any page;
+              </>,
               <>
                 install the{' '}
                 <a
