@@ -110,16 +110,11 @@ export default async function ServicesPage() {
               </div>
 
               <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
-                <div className="flex items-center gap-4 mb-6">
-                  <span className="font-serif text-5xl text-accent/25 leading-none">
-                    0{i + 1}
-                  </span>
-                  {service.startingPrice && (
-                    <span className="text-xs uppercase tracking-wide-lg text-accent bg-accent/10 px-4 py-1.5">
-                      {service.startingPrice}
-                    </span>
-                  )}
-                </div>
+                {service.startingPrice && (
+                  <p className="w-fit mb-6 text-xs uppercase tracking-wide-lg text-accent bg-accent/10 px-4 py-1.5">
+                    {service.startingPrice}
+                  </p>
+                )}
 
                 <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6">
                   {service.name}
@@ -129,14 +124,14 @@ export default async function ServicesPage() {
                   {service.fullDescription}
                 </p>
 
-                <div className="space-y-3 mb-10">
+                <ul className="space-y-3 mb-10">
                   {service.includes.map((item, j) => (
-                    <div key={j} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                      <span className="text-sm text-foreground/80 font-light">{item}</span>
-                    </div>
+                    <li key={j} className="flex items-start gap-3 text-sm text-foreground/80 font-light">
+                      <span aria-hidden="true" className="w-3 border-t border-accent shrink-0 mt-2.5" />
+                      {item}
+                    </li>
                   ))}
-                </div>
+                </ul>
 
                 <Link prefetch={false}
                   href="/contact"

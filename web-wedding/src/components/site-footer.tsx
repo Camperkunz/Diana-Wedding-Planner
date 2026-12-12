@@ -84,7 +84,7 @@ export function SiteFooter({ settings, layout }: Props) {
                         which is fine for a state line but not for 14px text. */}
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 left-0 right-0 h-px origin-left scale-x-0 bg-accent-overlay transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                      className="absolute bottom-0 left-0 w-0 border-t border-accent-overlay transition-[width] duration-300 group-hover:w-full group-focus-visible:w-full"
                     />
                   </Link>
                 </li>
@@ -165,7 +165,7 @@ export function SiteFooter({ settings, layout }: Props) {
                 draws the eye. */}
             <div className="flex flex-col md:flex-row items-center md:items-baseline gap-x-3 gap-y-1">
               <p>
-                Made with ❤️ by <a href="https://annanikiforova.vercel.app/?utm_source=wedding" target="_blank" rel="noopener noreferrer" className="group relative inline-block py-0.5 transition-colors duration-200 hover:text-white focus-visible:text-white">Anna Nikiforova<span aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-px origin-left scale-x-0 bg-accent-overlay transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" /></a>
+                Made with ❤️ by <a href="https://annanikiforova.vercel.app/?utm_source=wedding" target="_blank" rel="noopener noreferrer" className="group relative inline-block py-0.5 transition-colors duration-200 hover:text-white focus-visible:text-white">Anna Nikiforova<span aria-hidden="true" className="absolute bottom-0 left-0 w-0 border-t border-accent-overlay transition-[width] duration-300 group-hover:w-full group-focus-visible:w-full" /></a>
               </p>
               <span aria-hidden="true" className="hidden md:block text-primary-foreground/30">·</span>
               <nav aria-label="Legal">
@@ -175,7 +175,7 @@ export function SiteFooter({ settings, layout }: Props) {
                   className="group relative inline-block py-0.5 transition-colors duration-200 hover:text-white focus-visible:text-white"
                 >
                   Privacy Policy
-                  <span aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-px origin-left scale-x-0 bg-accent-overlay transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+                  <span aria-hidden="true" className="absolute bottom-0 left-0 w-0 border-t border-accent-overlay transition-[width] duration-300 group-hover:w-full group-focus-visible:w-full" />
                 </Link>
                 <CookieSettingsLink />
               </nav>

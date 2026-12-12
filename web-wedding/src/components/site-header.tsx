@@ -301,14 +301,16 @@ export function SiteHeader({ settings, layout }: Props) {
                 {/* The current page keeps this line; every other link slides the same line
                     in on hover/keyboard focus, so the state is never colour alone (WCAG 1.4.1).
                     In the transparent header the line uses the accent tint meant for photos —
-                    a dark `accent` text colour would sit at ~2:1 against the hero photo. */}
+                    a dark `accent` text colour would sit at ~2:1 against the hero photo.
+                    Width + border instead of scaleX + height: a transform is rasterised on its
+                    own layer, so the line visibly changed thickness when the animation ended. */}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute -bottom-0.5 left-0 right-0 h-px origin-left transition-transform duration-300',
-                    'group-hover:scale-x-100 group-focus-visible:scale-x-100',
-                    opaque ? 'bg-accent' : 'bg-accent-overlay',
-                    active ? 'scale-x-100' : 'scale-x-0'
+                    'absolute -bottom-0.5 left-0 border-t transition-[width] duration-300',
+                    'group-hover:w-full group-focus-visible:w-full',
+                    opaque ? 'border-accent' : 'border-accent-overlay',
+                    active ? 'w-full' : 'w-0'
                   )}
                 />
               </NavLink>

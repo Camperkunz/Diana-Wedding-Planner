@@ -14,6 +14,26 @@ import HeroSection from '@/components/ui/HeroSection';
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 /** Must match TURNSTILE_FIELD in app/actions/sendEmail.ts. */
 const TURNSTILE_FIELD = 'cf-turnstile-response';
+/** Must match MAX_VALUE_LENGTH in app/actions/sendEmail.ts, which cuts longer values. */
+const MESSAGE_MAX_LENGTH = 2000;
+/** From this many characters left the counter is highlighted and announced. */
+const MESSAGE_LOW_THRESHOLD = 100;
+
+/** "N characters left" line under a textarea. */
+function CharacterCounter({ id, length }: { id: string; length: number }) {
+  const left = Math.max(0, MESSAGE_MAX_LENGTH - length);
+  const low = left <= MESSAGE_LOW_THRESHOLD;
+  return (
+    <p
+      id={id}
+      // Screen readers hear the limit on focus, and live updates only near the end.
+      aria-live={low ? 'polite' : 'off'}
+      className={`mt-2 text-right text-sm tabular-nums transition-colors ${low ? 'text-accent font-medium' : 'text-muted-foreground font-light'}`}
+    >
+      {left.toLocaleString('en-CA')} {left === 1 ? 'character' : 'characters'} left
+    </p>
+  );
+}
 
 interface ServiceItem {
   _id: string;
@@ -306,17 +326,24 @@ export default function ContactClient({ services, settings, policyLastUpdated, c
                             </label>
 
                             {field.fieldType === 'textarea' ? (
-                              <textarea
-                                id={fieldId}
-                                name={field.label}
-                                required={field.required}
-                                maxLength={2000}
-                                rows={6}
-                                value={formData[field.label] || ''}
-                                onChange={(e) => handleInputChange(field.label, e.target.value)}
-                                className="w-full px-4 py-3 rounded-sm border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all resize-none"
-                                placeholder={field.placeholder}
-                              />
+                              <>
+                                <textarea
+                                  id={fieldId}
+                                  aria-describedby={`${fieldId}-counter`}
+                                  name={field.label}
+                                  required={field.required}
+                                  maxLength={MESSAGE_MAX_LENGTH}
+                                  rows={6}
+                                  value={formData[field.label] || ''}
+                                  onChange={(e) => handleInputChange(field.label, e.target.value)}
+                                  className="w-full px-4 py-3 rounded-sm border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all resize-none"
+                                  placeholder={field.placeholder}
+                                />
+                                <CharacterCounter
+                                  id={`${fieldId}-counter`}
+                                  length={(formData[field.label] || '').length}
+                                />
+                              </>
                             ) : (
                               <input
                                 id={fieldId}

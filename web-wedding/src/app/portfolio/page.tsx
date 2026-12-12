@@ -70,7 +70,10 @@ export default async function PortfolioPage() {
                                     widths={[480, 768, 1024, 1440]}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent group-hover:from-black/85 transition-all duration-500" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                                {/* Gradients cannot be transitioned, so the hover
+                                    darkening is a second layer fading in. */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-out" />
                                 <div className="absolute bottom-0 left-0 right-0 p-7">
                                     <p className="text-white/70 text-sm uppercase tracking-wide mb-2">
                                         {album.category}

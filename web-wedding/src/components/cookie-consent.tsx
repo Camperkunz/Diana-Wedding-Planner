@@ -98,7 +98,7 @@ export function CookieSettingsLink() {
         className="group relative inline-block py-0.5 transition-colors duration-200 hover:text-white focus-visible:text-white"
       >
         Témoins / Cookies
-        <span aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-px origin-left scale-x-0 bg-accent-overlay transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+        <span aria-hidden="true" className="absolute bottom-0 left-0 w-0 border-t border-accent-overlay transition-[width] duration-300 group-hover:w-full group-focus-visible:w-full" />
       </button>
     </>
   );

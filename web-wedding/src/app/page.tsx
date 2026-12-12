@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LuArrowRight as ArrowRight, LuHeart as Heart, LuCheck as Check } from 'react-icons/lu';
+import { LuArrowRight as ArrowRight, LuHeart as Heart } from 'react-icons/lu';
 import { cn } from '@/lib/utils';
 import {
   getHomePage,
@@ -174,7 +174,10 @@ export default async function Home() {
 
       {/* STATS */}
       <FadeIn>
-        <StatsSection stats={stats} />
+        <StatsSection
+          stats={stats}
+          valueClassName="font-serif text-4xl md:text-5xl lining-nums text-accent mb-4"
+        />
       </FadeIn>
 
       {/* SERVICES */}
@@ -207,13 +210,19 @@ export default async function Home() {
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+          {/* From md up the cards share four rows (photo, name, description, list)
+              via subgrid, so the lists line up whatever the text length. */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 md:gap-y-0 lg:gap-y-0">
             {services.map((service: any, i: number) => (
-              <FadeIn key={service._id || i} delay={i * 150}>
+              <FadeIn
+                key={service._id || i}
+                delay={i * 150}
+                className="md:grid md:row-span-4 md:grid-rows-[subgrid]"
+              >
                 <Link
                   prefetch={false}
                   href="/services"
-                  className="group flex flex-col h-full"
+                  className="group flex flex-col md:grid md:row-span-4 md:grid-rows-[subgrid]"
                 >
                   <div className="aspect-[4/3] overflow-hidden rounded-sm mb-4 relative">
                     <ResponsiveImage
@@ -225,10 +234,6 @@ export default async function Home() {
                     />
                   </div>
 
-                  <span className="font-serif text-2xl md:text-3xl text-accent/70 leading-none shrink-0">
-                    0{i + 1}
-                  </span>
-
                   <h3 className="font-serif text-2xl md:text-3xl lg:text-4xl mb-4 group-hover:text-accent transition-colors duration-300">
                     {service.name}
                   </h3>
@@ -237,9 +242,7 @@ export default async function Home() {
                     {service.shortDescription}
                   </p>
 
-                  <div className="w-full h-px bg-border/60 mb-5" />
-
-                  <ul className="space-y-2.5 mb-6">
+                  <ul className="space-y-2.5 border-t border-border/60 pt-5 mb-6">
                     {(service.includes || [])
                       .slice(0, 4)
                       .map((item: string, j: number) => (
@@ -247,7 +250,7 @@ export default async function Home() {
                           key={j}
                           className="flex items-start gap-3 text-base md:text-sm text-foreground/80 font-light"
                         >
-                          <Check className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                          <span aria-hidden="true" className="w-3 border-t border-accent shrink-0 mt-3 md:mt-2.5" />
                           {item}
                         </li>
                       ))}
@@ -270,10 +273,10 @@ export default async function Home() {
             className="w-full h-full object-cover"
           />
 
-          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-black/70" />
         </div>
 
-        <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <FadeIn>
             <Heart className="w-8 h-8 text-white/50 mx-auto mb-8" aria-hidden="true" />
 
@@ -400,7 +403,7 @@ export default async function Home() {
                       </div>
 
                       <div className="flex-1 pt-1">
-                        <h3 className="font-serif text-2xl md:text-2xl mb-3 group-hover:text-accent transition-colors duration-300">
+                        <h3 className="font-serif text-[1.625rem] md:text-[1.75rem] leading-snug mb-3 group-hover:text-accent transition-colors duration-300">
                           {step.title}
                         </h3>
 
@@ -478,7 +481,7 @@ export default async function Home() {
                   {settings?.email}
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-px origin-left scale-x-0 bg-accent-overlay transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    className="absolute bottom-0 left-0 w-0 border-t border-accent-overlay transition-[width] duration-300 group-hover:w-full group-focus-visible:w-full"
                   />
                 </a>
               )}
